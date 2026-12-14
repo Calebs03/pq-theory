@@ -1,0 +1,44 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Three-round Keccak-f[1600]: exact algebraic degree 8 for every output coordinate",
+  "claim": "Contribution.result (core Lean 4.36, no imports) proves that for the first three rounds of Keccak-f[1600] with the real iota constants, every one of the 1600 output coordinates has finite-difference order exactly 8: every 9-fold finite difference vanishes, and for each coordinate there are 8 directions whose 8-fold finite difference is identically 1. This is the exact algebraic-degree classification governing cube/integral distinguisher dimension on three rounds.",
+  "novelty": "Credited T2 results price differential trail weight (6-state 74, 7/9-state 76/111) and single-layer chi spectra (DDT/LAT/ANF/immunity); no credited or open result determines the algebraic degree of the composed round function. The nearest neighbour, closed-unmerged PR #251, gave a depth-2 upper bound for arbitrary index schedules plus one witness coordinate of degree 4, explicitly claiming no tightness at greater depth and no full-permutation degree determination. This submission proves depth-3 tightness for all 1600 coordinates of the real round function, via a difference-order calculus closed under xor/shift/AND and seven explicit 8-direction cube certificates covering every coordinate.",
+  "prior_art": [
+    {
+      "reference": "MuncleUscles/pq-theory credited keccak-f1600-six-state-weight-74 and 7/9-state weight results",
+      "relationship": "Differential trail weight bounds for 6+ rounds; different invariant (trail weight vs algebraic degree of the 3-round composition), no degree statement."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #251 keccak-difference-degree-depth-two (closed, unmerged)",
+      "relationship": "Depth-2 finite-difference upper bound for arbitrary schedules plus one degree-4 witness; limitations explicitly disclaim greater-depth tightness and full degree determination, which is exactly what is proved here at depth 3 for all coordinates."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory open chi-layer degree/immunity PRs #530/#651/#660/#727",
+      "relationship": "Single chi layer spectra and algebraic immunity; the composed three-round degree is not determined by single-layer data and is not claimed there."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory open PR #1111 algebraic degree at most doubles per round, exact at rounds one (2) and two (4)",
+      "relationship": "Per-round doubling upper bound with exactness certified only through round two; the three-round value 8 for every one of the 1600 coordinates is not claimed there and does not follow from the doubling bound alone (which permits degree < 8 at round three)."
+    }
+  ],
+  "research_direction": "T2 companion distinguisher bounds: exact algebraic degree of composed Keccak-f[1600] rounds.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Searched 2026-12-14: research-branch tree listed all 352 research/submissions slugs (no keccak degree/difference-degree slug; degree hits are Reed-Solomon); bricks index has no algebraic-degree/cube entry for pq-theory; GitHub search merged keccak degree total 0, algebraic degree title only chi immunity #651, slug search total 0. Degree-8 tightness verified numerically before formalisation (random 8-cubes give constant difference states covering all coordinates)."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/keccak-three-round-algebraic-degree-eight.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/keccak-three-round-algebraic-degree-eight.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x2D6BDce3D4d0Dd07e9A4680180B24F7eD887116a",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Defined a core-only Nat-state model of three Keccak-f[1600] rounds, proved a finite-difference order calculus (xor/shift closure, AND orders add) giving the degree-8 upper bound for all coordinates, and generated seven splitmix64 direction cubes whose kernel-checked difference states cover all 1600 coordinates for the matching lower bound."
+  },
+  "limitations": "Exactly three rounds with the standard iota constants; no claim for 4+ rounds, reduced lane widths, or keyed/sponge modes. The lower-bound certificates are explicit kernel-checked computations (seven 256-point cubes), so checker time is dominated by those evaluations."
+}
