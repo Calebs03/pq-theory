@@ -1,0 +1,48 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Keccak-f[1600] one round: exact linear-structure frontier, component derivative constant iff the next two chi-row differences vanish",
+  "claim": "Contribution.result (Lean 4.36, anchored in Mathlib: column parity is the Finset.sum over Finset.range 5 in ZMod 2) proves the exact linear-structure classification of one full Keccak-f[1600] round (theta/rho/pi/chi/iota, arbitrary iota word): for every output component (x,y,z) and every direction v, the component derivative R(s xor v) xor R(s) is constant in s if and only if the two following chi-row differences w_{x+1} and w_{x+2} (the theta/rho/pi image of v at the next two row positions) both vanish; and the whole-round derivative is constant if and only if v lies in the theta kernel (thetaBit v = 0 at every position). No nonzero constant derivative exists outside the theta kernel.",
+  "novelty": "Linear structures are the exact obstruction to linear cryptanalysis of the round: a direction with constant derivative is a perfect linear distinguisher. Credited/open T2 work prices differential trail weight, chi-layer spectra (DDT/LAT/ANF/immunity), masked-component linear structures and the round Jacobian/second-derivative census, but none classifies first-derivative constancy of the composed round. The component criterion is sharp in both directions: vanishing of w_{x+1},w_{x+2} makes the derivative the constant w_x, and if either is nonzero an explicit single-bit state toggle flips exactly one of the two nonlinear chi inputs and changes the derivative. The whole-round statement follows by hitting every theta position as a w_{x+2} slot, so the round has no linear structures beyond the theta kernel.",
+  "prior_art": [
+    {
+      "reference": "MuncleUscles/pq-theory open PR #655 Keccak chi masked components have exactly 8 or 2 linear structures",
+      "relationship": "Masked single chi components in isolation; no theta/rho/pi composition, no full-round direction classification, and the mask changes the component. Here the unmasked composed round is classified for every direction and component."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory open PR #1191 exact Keccak round Jacobian frontier",
+      "relationship": "Singularity of the derivative map at a point (kernel of the Jacobian); linear structures are constancy of the derivative over all states, a different and stronger property not classified there."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory open PRs #625/#626 one-round second-derivative census",
+      "relationship": "Second-order derivative vanishing/full-weight pair counts; first-derivative constancy (linear structures) is not determined by the second-derivative census and is not claimed there."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory credited keccak-theta-kernel-exact-classification",
+      "relationship": "Classifies the theta kernel itself; this result proves the composed round admits no constant derivative outside that kernel, which the kernel classification alone does not imply."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory open PR #1275 exact correlated-agreement frontier for multiplicity-2 Reed-Solomon codes",
+      "relationship": "T5 Hermite MCA angle evaluated first for this reserve slot and found occupied by this PR; the present T2 linear-structure family is disjoint."
+    }
+  ],
+  "research_direction": "T2 companion distinguisher bounds: exact linear structures of the composed Keccak-f[1600] round.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Searched 2026-12-15: research-branch submissions list (358 slugs, no linear-structure slug); bricks.json pq-theory bricks (353, no biclique/rebound/avalanche/fault/invariant/linear-structure entries); GitHub search repo:MuncleUscles/pq-theory 'keccak linear structure' (nearest #655 masked chi, #1191 Jacobian, #625 second-derivative), 'linear structures round' total 0, slug search no collision. T5 Hermite MCA evaluated first and found occupied by open PR #1275."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/keccak-round-linear-structure-frontier.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/keccak-round-linear-structure-frontier.json --lean (Lean 4.36, Mathlib Finset/ZMod imports; local lean --trust=0 exit 0, axioms [propext, Classical.choice, Quot.sound])."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x2D6BDce3D4d0Dd07e9A4680180B24F7eD887116a",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Defined a bit-level model of one Keccak-f[1600] round with Mathlib-anchored ZMod 2 column parity, proved theta linearity and the component derivative formula, generated and kernel-verified a 50-entry single-bit toggle table flipping exactly one nonlinear chi input, and reduced the whole-round classification to the component criterion; local lean --trust=0 exit 0, axioms [propext, Classical.choice, Quot.sound]."
+  },
+  "limitations": "One round only (arbitrary iota word); the whole-round criterion is stated relative to the theta kernel, whose own classification is prior credited work. No claim for multi-round linear structures, masked implementations, or sponge modes."
+}
