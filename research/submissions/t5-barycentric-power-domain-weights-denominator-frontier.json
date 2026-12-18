@@ -1,0 +1,54 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: exact barycentric power-domain frontier - weights omega^i/n, denominator 1/(z^n-1), node dichotomy",
+  "claim": "Directly over the pinned CompPoly@ab99722d declaration BarycentricDomain.ofPow (CompPoly.Univariate.Barycentric), Contribution.result gives the exact barycentric interpolation frontier on the full power domain: for every field R, unit omega of finite order n = orderOf omega, (1) the stored barycentric weights are exactly weights i = omega^i / n for every i : Fin n; (2) off the domain, z^n != 1, the barycentric denominator sum is exactly sum_i weights i * (z - omega^i)^-1 = (z^n - 1)^-1, in particular never zero off-domain; (3) off-domain the evaluator is exactly the weight-free ratio eval y z = (sum_i omega^i * y i * (z - omega^i)^-1) / (sum_i omega^i * (z - omega^i)^-1) for every value vector y; (4) on-domain eval y (omega^i) = y i. This is the exact interpolation kernel behind Reed-Solomon evaluation on smooth (roots-of-unity) domains: the denominator has no exceptional off-domain zeros and the 1/n weight scale cancels exactly, so proximity/list-decoding arguments over smooth domains can use the closed-form denominator z^n - 1 with no hidden exceptional set.",
+  "novelty": "Dedup 2026-12-19: pq-theory research tree 505 submission slugs and 1533 open+closed base=research PR titles swept; barycentric has zero hits in both, nodal only Gao nodal-modulus and nodal-pair list work, interpolatePow only the order/injectivity frontier (open #2187). Upstream CompPoly proves eval equals Lagrange.interpolate and eval at nodes, but not the closed-form power-domain weights omega^i/n, not the exact denominator (z^n-1)^-1, and not the weight-free evaluator ratio. Nearest neighbours are distinguished in prior_art.",
+  "prior_art": [
+    {
+      "reference": "MuncleUscles/pq-theory open PR #2187 CompPoly interpolatePow exact order frontier: node recovery, injectivity and degree-<n image iff n <= orderOf omega",
+      "relationship": "Prices interpolatePow as a map (injectivity/image). This submission prices the barycentric evaluator on the same power domain: exact weights, exact denominator, weight-free ratio and node dichotomy; no injectivity or image claim."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory open PR #2201 CompPoly Reed-Solomon encode exact fiber frontier",
+      "relationship": "Encoder fibers over a general domain. This submission is the interpolation/evaluation kernel on the full roots-of-unity domain, with closed-form weights and denominator; no encode fiber claim."
+    },
+    {
+      "reference": "CompPoly@ab99722d CompPoly/Univariate/Barycentric.lean: BarycentricDomain.eval_eq_interpolate_eval, eval_at_node, ofPow_eval_eq_interpolatePow_eval",
+      "relationship": "Upstream correctness of eval against Lagrange.interpolate. The new content is the exact power-domain specialization: weights omega^i/n via the nodal polynomial X^n-1, denominator exactly (z^n-1)^-1, and cancellation of the 1/n scale in the evaluator ratio."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory closed PR #430 exact Lagrange-dual parity-check characterization for RS codes",
+      "relationship": "Dual parity-check characterization via Lagrange weights on a general domain. This submission is the barycentric evaluator on the full power domain: closed-form weights omega^i/n, exact denominator (z^n-1)^-1 and weight-free ratio; no parity-check claim."
+    }
+  ],
+  "research_direction": "Summit T5 Reed-Solomon proximity: exact barycentric interpolation kernel on smooth roots-of-unity domains",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [
+      {
+        "reference": "https://github.com/Verified-zkEVM/CompPoly/blob/ab99722d732540d50314d07589c202266ed0b845/CompPoly/Univariate/Barycentric.lean",
+        "title": "CompPoly Barycentric at ab99722d (BarycentricDomain.ofPow, eval, weights)",
+        "relationship": "Pinned definitions the root statement anchors in; frontier proved from them.",
+        "priority_evidence": "Policy v7 pq-theory library table pins CompPoly@ab99722d; BarycentricDomain.ofPow is in CompPoly/Univariate/Barycentric.lean at that commit.",
+        "authors": [
+          "Verified-zkEVM"
+        ]
+      }
+    ],
+    "discovery_basis": "Dedup 2026-12-19: research tree 505 slugs, 1533 open+closed PR titles; barycentric zero hits. Weights derived from nodal polynomial X^n-1 derivative; denominator from Lagrange interpolate_one."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-barycentric-power-domain-weights-denominator-frontier.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/t5-barycentric-power-domain-weights-denominator-frontier.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x2D6BDce3D4d0Dd07e9A4680180B24F7eD887116a",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Derived closed-form barycentric weights omega^i/n on the full power domain from the nodal polynomial X^n-1, proved the exact denominator (z^n-1)^-1 off-domain, the weight-free evaluator ratio, and the node dichotomy over pinned CompPoly BarycentricDomain.ofPow."
+  },
+  "limitations": "Full power domain only: n = orderOf omega exactly, omega of finite order in a field. Partial power domains n < orderOf omega, cosets, and list-decoding radius consequences are not classified here."
+}
